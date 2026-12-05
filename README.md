@@ -9,7 +9,7 @@ https://github.com/WiseHorror/Gogma-Artian-Roll-Planner
 
 GARP is a REFramework mod that runs in-game and reads the RNG state of your save (seed and counters). This generator ports GARP's RNG routines to Python and uses the values GARP exports to predict full sequences outside the game.
 
-The generator needs a **modified GARP script**. It is included in this project as [`input/GARP.lua`](input/GARP.lua) (version `0.9.4-bowgun-fix2`). It adds Bow/Bowgun fixes and exports the `GogmaWebCalculatorValues.json` snapshot that the generator reads.
+The generator needs a **modified GARP script**. It is included in this project as [`input/GARP.lua`](input/GARP.lua) (version `0.9.5-fix`). It adds Bow/Bowgun fixes and exports the `GogmaWebCalculatorValues.json` snapshot that the generator reads.
 
 > **Credit:** All RNG research and the original mod are by WiseHorror and the GARP contributors. This project is an independent companion tool and is not affiliated with Capcom.
 
@@ -29,7 +29,7 @@ The generator needs a **modified GARP script**. It is included in this project a
    `...\MonsterHunterWilds\reframework\autorun\GARP.lua`
 3. Back up the original file if you want to keep it.
 4. Copy [`input/GARP.lua`](input/GARP.lua) from this project over it.
-5. Start the game. The GARP window should now show **Version 0.9.4-bowgun-fix2**.
+5. Start the game. The GARP window should now show **Version 0.9.5-fix**.
 
 ### 3. Export your current RNG values from the game
 
@@ -43,7 +43,7 @@ Export again whenever your in-game state changes (after forging, rerolling, rein
 ### 4. Run the generator
 
 1. Install **Python 3.10 or newer** from python.org (turn on **Add Python to PATH** during setup).
-2. Double-click **`run_windows.bat`** in this folder. It installs the only dependency (`openpyxl`) and starts the app. SQLite comes with Python, so you don't need to install a database.
+2. Double-click **`launch.bat`** in this folder. It installs the only dependency (`openpyxl`) and starts the app. SQLite comes with Python, so you don't need to install a database.
 3. In the app:
    1. Choose the template workbook (default: `input/MHW_Artian_Sequence_template.xlsx`).
    2. Click **Load mod JSON…** and select the `GogmaWebCalculatorValues.json` from step 3.
@@ -81,7 +81,7 @@ The template workbook is never overwritten. The generated workbook is saved as `
 
 | Path | Purpose |
 | --- | --- |
-| `run_windows.bat` | Installs dependencies and starts the app |
+| `launch.bat` | Installs dependencies and starts the app |
 | `main.py` | Entry point |
 | `artian_generator/` | RNG engine, generator, importer, workbook/CSV/DB export, GUI |
 | `input/GARP.lua` | Modified GARP script to put in the game's REFramework folder |
