@@ -1,0 +1,8 @@
+{
+  "source_workbook": "input/MHW_Artian_Sequence_template.xlsx",
+  "existing_sheets": ["Counters", "MOD_Bonus", "MOD_Skills", "DB Bonuses", "HH Bonuses", "LBG Bonuses", "SA Bonuses", "DB Skills", "HH Skills", "LBG Skills", "SA Skills", "Planning", "Wpn Summary"],
+  "existing_weapon_trackers": ["DB", "HH", "LBG", "SA"],
+  "elements_statuses_seen": ["Dragon", "Fire", "Water", "Ice", "Thunder", "Paralysis", "Blast"],
+  "target_weapon_count": 14,
+  "default_generation_lengths": {"base_bonuses": 5000, "gogma_skills": 5000}
+}
