@@ -110,9 +110,11 @@ class EngineRegressionTests(unittest.TestCase):
             self.assertEqual(db_skills["G2"].value, expected_dragon["group_skill"])
             self.assertEqual(len(db_skills.data_validations.dataValidation), 10)
 
+            self.assertNotIn("Planning", wb.sheetnames)
+            self.assertNotIn("Wpn Summary", wb.sheetnames)
             self.assertIn("Wishlist", wb.sheetnames)
             self.assertIn("Wishlist_Staging", wb.sheetnames)
-            self.assertEqual(wb.sheetnames.index("Wishlist"), wb.sheetnames.index("Planning") + 1)
+            self.assertEqual(wb.sheetnames.index("Wishlist"), wb.sheetnames.index("HBG Bonuses") + 1)
             self.assertEqual(wb["Wishlist_Staging"].sheet_state, "hidden")
 
             w_ws = wb["Wishlist"]
@@ -132,8 +134,6 @@ class EngineRegressionTests(unittest.TestCase):
             s_ws = wb["Wishlist_Staging"]
             self.assertIn("SMALL('HH Skills'!AM$2:AM$6,ROW()-5)+COLUMN()/1000", s_ws.cell(6, 55).value)
             self.assertNotIn("AGGREGATE", s_ws.cell(6, 55).value)
-            self.assertEqual(wb["Planning"]["D3"].value, "HH")
-            self.assertEqual(wb["Wpn Summary"]["H14"].value, "O")
 
             db = Database(tmp_path / "test.sqlite3")
             summary = generate_all(db, 12756493, counts, 97, 79, 200, 3, 3, 3, "Thunder")

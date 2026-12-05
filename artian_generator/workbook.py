@@ -344,11 +344,18 @@ def build_wishlist_sheets(wb, skill_count):
     from openpyxl.formatting.rule import FormulaRule
     from .engine import WEAPONS, WEAPON_CODES
 
+    insert_idx = wb.sheetnames.index("Wishlist") if "Wishlist" in wb.sheetnames else None
     for name in ("Wishlist", "Wishlist_Staging"):
         if name in wb.sheetnames:
             del wb[name]
 
-    insert_idx = wb.sheetnames.index("Planning") + 1 if "Planning" in wb.sheetnames else len(wb.sheetnames)
+    if insert_idx is None:
+        if "Planning" in wb.sheetnames:
+            insert_idx = wb.sheetnames.index("Planning") + 1
+        elif "HBG Bonuses" in wb.sheetnames:
+            insert_idx = wb.sheetnames.index("HBG Bonuses") + 1
+        else:
+            insert_idx = len(wb.sheetnames)
     w_ws = wb.create_sheet("Wishlist", insert_idx)
     s_ws = wb.create_sheet("Wishlist_Staging", insert_idx + 1)
     s_ws.sheet_state = "hidden"
